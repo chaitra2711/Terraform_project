@@ -9,7 +9,6 @@ pipeline {
 
     stages {
 
-        // Stage 1: Checkout source code from GitHub
         stage('Checkout') {
             steps {
                 checkout scm
@@ -17,14 +16,12 @@ pipeline {
             }
         }
 
-        // Stage 2: Check Terraform formatting
         stage('Terraform Format Check') {
             steps {
                 sh 'terraform fmt -check -recursive'
             }
-        }git status
+        }
 
-        // Stage 3: Initialize Terraform
         stage('Terraform Init') {
             steps {
                 dir('DEV') {
@@ -33,7 +30,6 @@ pipeline {
             }
         }
 
-        // Stage 4: Validate Terraform configuration
         stage('Terraform Validate') {
             steps {
                 dir('DEV') {
@@ -42,7 +38,6 @@ pipeline {
             }
         }
 
-        // Stage 5: Generate Terraform execution plan
         stage('Terraform Plan') {
             steps {
                 dir('DEV') {
@@ -52,9 +47,7 @@ pipeline {
         }
     }
 
-    // Post-build actions
     post {
-
         success {
             echo 'SUCCESS: Terraform CI pipeline completed successfully.'
         }
