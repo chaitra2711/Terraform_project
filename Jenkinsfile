@@ -22,7 +22,7 @@ pipeline {
             steps {
                 sh 'terraform fmt -check -recursive'
             }
-        }
+        }git status
 
         // Stage 3: Initialize Terraform
         stage('Terraform Init') {
