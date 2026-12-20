@@ -28,9 +28,9 @@ module "aws_instance" {
   providers = {
     aws = aws.region1
   }
-   ami       = var.ami
+  ami           = var.ami
   instance_type = var.instance_type
-  subnet_id    = module.vpc_subnet.subnet_id
-  ec2_name = var.ec2_name
- 
+  subnet_id     = module.vpc_subnet.subnet_id
+  ec2_name      = var.ec2_name
+
 }

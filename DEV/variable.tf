@@ -1,6 +1,6 @@
-variable "vpc_cidr" { 
+variable "vpc_cidr" {
   type = string
-  }
+}
 
 variable "vpc_name" {
   description = "vpc_region1"
@@ -28,5 +28,5 @@ variable "ec2_name" {
 
 
 variable "instance_type" {
-    type = string
+  type = string
 }
